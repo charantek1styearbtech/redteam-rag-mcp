@@ -1,0 +1,16 @@
+# Render Blueprint for redteam-rag-mcp.
+# Create via: Render Dashboard -> New -> Blueprint -> select this repo.
+# The knowledge index (data/) is baked into the Docker image, so the free
+# plan's ephemeral filesystem is not a problem: every deploy/restart loads
+# the same prebuilt index. No auth by design (read-only public knowledge).
+services:
+  - type: web
+    name: redteam-rag-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: RAG_DATA_DIR
+        value: /app/data

@@ -1,0 +1,15 @@
+{
+  "name": "redteam-rag-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only red-team knowledge RAG (hybrid vector+BM25) served as an HTTP MCP server. Zero runtime dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build-index": "node scripts/build-index.js",
+    "test": "node --test test/rag-http.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
