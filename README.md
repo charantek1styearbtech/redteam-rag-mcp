@@ -34,12 +34,21 @@ search over public knowledge datasets. Do not add secrets to it.
 |---|---|
 | `POST /mcp` | MCP JSON-RPC: `initialize`, `tools/list`, `tools/call`, `ping` |
 | `GET /mcp` | SSE companion stream |
-| `POST /rag/search` | REST search: `{ "query": "...", "topK": 5, "category"?, "technology"? }` |
-| `GET /health` | `{ ok, chunks, sources, tools[] }` |
+| `POST /rag/search` | REST search: `{ "query": "...", "topK": 5, "category"?, "technology"? }` — results carry `chunk_id`, `document_id`, `filePath`, `snippet` refs |
+| `GET /health` | `{ ok, chunks, sources, documents, tools[] }` |
 
-MCP tools: `search_security_knowledge`, `search_vulnerability_reports`,
-`search_payloads`, `search_cve`, `get_security_methodology`,
-`get_knowledge_stats`.
+MCP tools:
+
+- **Search (header list + snippet):** `search_security_knowledge`,
+  `search_vulnerability_reports`, `search_payloads`, `search_cve`,
+  `get_security_methodology` — each hit returns heading, categories, source
+  URL, `chunk_id`, `document_id`, file path and a short snippet (not the
+  full chunk), so the agent can scan many results cheaply.
+- **Read whole content:** `list_documents` (discover indexed documents),
+  `read_document` (full document text in order, paginated with
+  `start_index`/`max_chars`, optional `query` window), and `read_chunk`
+  (one hit's full text by `chunk_id` or document + index).
+- `get_knowledge_stats` — index statistics.
 
 ## Connect Claude Code (e.g. on a VPS)
 
